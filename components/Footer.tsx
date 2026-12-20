@@ -151,8 +151,12 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row">
           <p>
-            © {year} {locale === "ar" ? site.nameAr : site.name}. {dict.footer.rights}
+            © {year} {locale === "ar" ? site.legalNameAr : site.legalName} · {locale === "ar" ? "سجل تجاري" : "C.R."} {site.cr}. {dict.footer.rights}
           </p>
+          <div className="flex items-center gap-4">
+            <a href="https://app.fontain.qa/privacy" className="transition-colors hover:text-brand">{locale === "ar" ? "سياسة الخصوصية" : "Privacy policy"}</a>
+            <a href="https://app.fontain.qa/terms" className="transition-colors hover:text-brand">{locale === "ar" ? "شروط الاستخدام" : "Terms of service"}</a>
+          </div>
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline">{dict.footer.madeIn}</span>
             <LanguageSwitcher locale={locale} label={dict.nav.switchLang} ariaLabel={dict.nav.switchLangAria} />

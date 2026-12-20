@@ -8,7 +8,6 @@ import ServicesGrid from "@/components/ServicesGrid";
 import WhyUs from "@/components/WhyUs";
 import Stats from "@/components/Stats";
 import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
@@ -56,7 +55,6 @@ export default async function HomePage({ params }: Props) {
       <WhyUs dict={dict} locale={locale} />
       <Stats dict={dict} />
       <Process dict={dict} />
-      <Testimonials dict={dict} />
       <FAQ dict={dict} />
       <CTA locale={locale} dict={dict} />
     </>

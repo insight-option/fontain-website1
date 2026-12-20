@@ -5,12 +5,15 @@
 export const site = {
   name: "Fontain",
   nameAr: "فونتان",
-  legalName: "Fontain",
-  url: "https://fontain.qa", // TODO: real domain
-  email: "hello@fontain.qa", // TODO: real email
-  phone: "+974 0000 0000", // TODO: real phone
+  legalName: "Fontaine Software Cybersecurity Web Design and Advertising W.L.L.",
+  legalNameAr: "فونتيين للبرمجيات والأمن السيبراني وتصميم المواقع والإعلان ذ.م.م",
+  /** Commercial Registration number (MOCI) */
+  cr: "253297",
+  url: "https://www.fontain.qa",
+  email: "info@fontain.qa",
+  phone: "+974 5561 0920",
   /** International format without "+", used for wa.me links */
-  whatsapp: "97400000000", // TODO: real WhatsApp number
+  whatsapp: "97455610920",
   address: {
     en: "Doha, Qatar",
     ar: "الدوحة، قطر",
