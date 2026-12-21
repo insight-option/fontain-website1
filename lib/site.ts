@@ -9,6 +9,8 @@ export const site = {
   legalNameAr: "فونتيين للبرمجيات والأمن السيبراني وتصميم المواقع والإعلان ذ.م.م",
   /** Meta Pixel (dataset "Fontain Website", business portfolio fontain) */
   metaPixelId: "1179983854545770",
+  /** Any Business booking address of the company "Fontain Digital": every enquiry also lands in its Contacts & leads */
+  bookingUrl: "https://app.fontain.qa/api/public/bookings/ZDA4NDFiZmMtZWM2ZC00MDc3LWI4MjAtN2RmYThmODFlNzk0.ZmWzL2C4rJBjeXIpJCIeDwCbnogd5l9k",
   /** Commercial Registration number (MOCI) */
   cr: "253297",
   url: "https://www.fontain.qa",
