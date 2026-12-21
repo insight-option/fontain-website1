@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Send, TriangleAlert } from "lucide-react";
-import type { Locale } from "@/lib/site";
+import { site, type Locale } from "@/lib/site";
 import type { Dictionary } from "@/lib/i18n";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -33,11 +33,27 @@ export default function ContactForm({ locale, form, serviceOptions }: Props) {
         body: JSON.stringify({ ...data, locale }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      sendToAnyBusiness(data);
+      (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq?.("track", "Lead");
       setStatus("success");
       form.reset();
     } catch {
       setStatus("error");
     }
+  }
+
+  /** A copy of the enquiry for Any Business (Contacts & leads), with the page and the ad it came from. Never blocks the form. */
+  function sendToAnyBusiness(data: Record<string, FormDataEntryValue>) {
+    if (!site.bookingUrl) return;
+    const url = new URL(window.location.href);
+    const utm = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"].flatMap((k) => (url.searchParams.get(k) ? [[k, url.searchParams.get(k)]] : [])));
+    const { website: _honeypot, ...fields } = data;
+    fetch(site.bookingUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({ ...fields, ...utm, page: url.href, referrer: document.referrer || undefined }),
+    }).catch(() => undefined);
   }
 
   if (status === "success") {
@@ -52,7 +68,7 @@ export default function ContactForm({ locale, form, serviceOptions }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card p-6 sm:p-8" noValidate={false}>
+    <form onSubmit={onSubmit} className="card p-6 sm:p-8" noValidate={false} data-ab-booking={site.bookingUrl}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="label">
