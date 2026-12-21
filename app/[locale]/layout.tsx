@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import MetaPixel from "@/components/MetaPixel";
 import { getDictionary } from "@/lib/i18n";
 import { revealScript } from "@/lib/reveal-script";
 import { ogImage, siteUrl } from "@/lib/seo";
@@ -81,6 +82,7 @@ export default async function RootLayout({ children, params }: { children: React
         <Footer locale={locale} dict={dict} />
         <JsonLd locale={locale} />
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+        <MetaPixel />
       </body>
     </html>
   );
