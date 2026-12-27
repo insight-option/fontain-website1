@@ -43,11 +43,15 @@ export default async function WorkPage({ params }: Props) {
     { id: "apps", label: w.apps },
   ];
 
-  // The invite card closes the websites grid. Whatever the number of sites, it fills what is left of its row.
+  // The invite card closes the websites grid. Whatever the number of sites, it fills what is left of its row,
+  // and when it has the row to itself it turns into a strip.
+  const aloneOnTwo = sites.length % 2 === 0;
+  const leftOfThree = sites.length % 3;
   const inviteSpan = [
-    sites.length % 2 === 0 ? "sm:col-span-2" : "",
-    sites.length % 3 === 0 ? "lg:col-span-3" : sites.length % 3 === 1 ? "lg:col-span-2" : "lg:col-span-1",
+    aloneOnTwo ? "sm:col-span-2" : "",
+    leftOfThree === 0 ? "lg:col-span-3" : leftOfThree === 1 ? "lg:col-span-2" : "lg:col-span-1",
   ].join(" ");
+  const inviteStrip = [aloneOnTwo ? "work-invite-strip-sm" : "", leftOfThree === 0 ? "work-invite-strip-lg" : ""].join(" ");
 
   return (
     <>
@@ -111,8 +115,8 @@ export default async function WorkPage({ params }: Props) {
                   </a>
                 </Reveal>
               ))}
-              <Reveal delay={(sites.length % 3) * 70} className={`@container h-full ${inviteSpan}`}>
-                <Link href={localePath(locale, "/contact")} className="work-invite">
+              <Reveal delay={(sites.length % 3) * 70} className={`h-full ${inviteSpan}`}>
+                <Link href={localePath(locale, "/contact")} className={`work-invite ${inviteStrip}`}>
                   <span className="work-invite-copy">
                     <b>{w.inviteTitle}</b>
                     <small>{w.inviteText}</small>

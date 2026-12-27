@@ -69,16 +69,10 @@ export type WorkSite = {
 
 export const sites: WorkSite[] = [
   {
-    id: "radef",
-    name: { ar: "الرادف للتجارة والمقاولات", en: "Al Radef Trading & Contracting" },
-    kind: { ar: "موقع شركة مقاولات", en: "Contracting company website" },
-    host: "alradif-website.amplify.app",
-  },
-  {
-    id: "urooj",
-    name: { ar: "كراج العروج", en: "Al Urooj Garage" },
-    kind: { ar: "موقع كراج سيارات", en: "Car garage website" },
-    host: "urooj-garage.amplify.app",
+    id: "ammon",
+    name: { ar: "عمّون قطر", en: "Ammon Qatar" },
+    kind: { ar: "موقع تحصيل ديون وتأسيس شركات", en: "Debt collection and company formation website" },
+    host: "ammonqatar.com",
   },
   {
     id: "soso",
@@ -91,6 +85,18 @@ export const sites: WorkSite[] = [
     name: { ar: "ماما فود", en: "Mama Food" },
     kind: { ar: "متجر أكل بيتي بطلب وتوصيل", en: "Home-cooked food store with ordering and delivery" },
     host: "mama-food.qa",
+  },
+  {
+    id: "radef",
+    name: { ar: "الرادف للتجارة والمقاولات", en: "Al Radef Trading & Contracting" },
+    kind: { ar: "موقع شركة مقاولات", en: "Contracting company website" },
+    host: "alradif-website.amplify.app",
+  },
+  {
+    id: "urooj",
+    name: { ar: "كراج العروج", en: "Al Urooj Garage" },
+    kind: { ar: "موقع كراج سيارات", en: "Car garage website" },
+    host: "urooj-garage.amplify.app",
   },
   {
     id: "bayan",

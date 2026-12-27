@@ -975,9 +975,10 @@ html[dir="rtl"] .work-meta em {
 .work-invite-cta {
   margin-top: 1.25rem;
 }
-/* When the card spans the row it turns into a strip: copy at the start, button at the end */
-@container (min-width: 34rem) {
-  .work-invite {
+/* With a row to itself the card turns into a strip: copy at the start, button at the end.
+   The page says at which widths that happens (two columns from 640px, three from 1024px). */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .work-invite-strip-sm {
     flex-direction: row;
     justify-content: space-between;
     gap: 1.5rem;
@@ -985,10 +986,27 @@ html[dir="rtl"] .work-meta em {
     padding: 1.75rem 2.25rem;
     text-align: start;
   }
-  .work-invite-copy {
+  .work-invite-strip-sm .work-invite-copy {
     align-items: flex-start;
   }
-  .work-invite-cta {
+  .work-invite-strip-sm .work-invite-cta {
+    flex: none;
+    margin-top: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .work-invite-strip-lg {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 0;
+    padding: 1.75rem 2.25rem;
+    text-align: start;
+  }
+  .work-invite-strip-lg .work-invite-copy {
+    align-items: flex-start;
+  }
+  .work-invite-strip-lg .work-invite-cta {
     flex: none;
     margin-top: 0;
   }
