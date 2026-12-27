@@ -81,6 +81,12 @@ export const sites: WorkSite[] = [
     host: "urooj-garage.amplify.app",
   },
   {
+    id: "soso",
+    name: { ar: "سوسو صالون نسائي", en: "Soso Ladies Salon" },
+    kind: { ar: "موقع صالون نسائي بخدمة منزلية", en: "Ladies salon website with home service" },
+    host: "soso-ladies.qa",
+  },
+  {
     id: "mama",
     name: { ar: "ماما فود", en: "Mama Food" },
     kind: { ar: "متجر أكل بيتي بطلب وتوصيل", en: "Home-cooked food store with ordering and delivery" },

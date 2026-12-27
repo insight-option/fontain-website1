@@ -43,6 +43,12 @@ export default async function WorkPage({ params }: Props) {
     { id: "apps", label: w.apps },
   ];
 
+  // The invite card closes the websites grid. Whatever the number of sites, it fills what is left of its row.
+  const inviteSpan = [
+    sites.length % 2 === 0 ? "sm:col-span-2" : "",
+    sites.length % 3 === 0 ? "lg:col-span-3" : sites.length % 3 === 1 ? "lg:col-span-2" : "lg:col-span-1",
+  ].join(" ");
+
   return (
     <>
       <section className="relative overflow-hidden pt-36 pb-12 lg:pt-44">
@@ -105,11 +111,13 @@ export default async function WorkPage({ params }: Props) {
                   </a>
                 </Reveal>
               ))}
-              <Reveal delay={(sites.length % 3) * 70} className="h-full">
+              <Reveal delay={(sites.length % 3) * 70} className={`@container h-full ${inviteSpan}`}>
                 <Link href={localePath(locale, "/contact")} className="work-invite">
-                  <b>{w.inviteTitle}</b>
-                  <small>{w.inviteText}</small>
-                  <span className="btn-primary mt-5">{dict.nav.getStarted}</span>
+                  <span className="work-invite-copy">
+                    <b>{w.inviteTitle}</b>
+                    <small>{w.inviteText}</small>
+                  </span>
+                  <span className="btn-primary work-invite-cta">{dict.nav.getStarted}</span>
                 </Link>
               </Reveal>
             </div>

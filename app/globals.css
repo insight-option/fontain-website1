@@ -957,6 +957,11 @@ html[dir="rtl"] .work-meta em {
     border-color 0.5s var(--ease-out-expo),
     background-color 0.5s ease;
 }
+.work-invite-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 .work-invite b {
   font-size: 1.5rem;
   font-weight: 800;
@@ -966,6 +971,27 @@ html[dir="rtl"] .work-meta em {
   margin-top: 0.5rem;
   font-size: 0.95rem;
   color: var(--color-muted);
+}
+.work-invite-cta {
+  margin-top: 1.25rem;
+}
+/* When the card spans the row it turns into a strip: copy at the start, button at the end */
+@container (min-width: 34rem) {
+  .work-invite {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 0;
+    padding: 1.75rem 2.25rem;
+    text-align: start;
+  }
+  .work-invite-copy {
+    align-items: flex-start;
+  }
+  .work-invite-cta {
+    flex: none;
+    margin-top: 0;
+  }
 }
 @media (hover: hover) {
   .work-invite:hover {
