@@ -69,6 +69,12 @@ export type WorkSite = {
 
 export const sites: WorkSite[] = [
   {
+    id: "acec",
+    name: { ar: "المركز الأفريقي للاستشارات الهندسية", en: "African Center for Engineering Consultancy" },
+    kind: { ar: "منصة مناقصات إلكترونية لبناء الفلل", en: "E-tendering platform for villa construction" },
+    host: "acec.qa",
+  },
+  {
     id: "ammon",
     name: { ar: "عمّون قطر", en: "Ammon Qatar" },
     kind: { ar: "موقع تحصيل ديون وتأسيس شركات", en: "Debt collection and company formation website" },
