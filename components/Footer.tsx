@@ -97,6 +97,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
               {[
                 { href: localePath(locale), label: dict.nav.home },
                 { href: localePath(locale, "/services"), label: dict.nav.services },
+                { href: localePath(locale, "/work"), label: dict.nav.work },
                 { href: localePath(locale, "/about"), label: dict.nav.about },
                 { href: localePath(locale, "/contact"), label: dict.nav.contact },
               ].map((l) => (

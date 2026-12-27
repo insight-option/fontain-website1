@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import AppShowcase from "@/components/AppShowcase";
 import SectionHeading from "@/components/SectionHeading";
 import ServicesGrid from "@/components/ServicesGrid";
 import WhyUs from "@/components/WhyUs";
@@ -36,6 +37,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <Hero locale={locale} dict={dict} />
       <Marquee items={dict.marquee.items} />
+      <AppShowcase locale={locale} dict={dict} />
 
       <section id="services" className="relative py-24 lg:py-32">
         <div className="container-x">

@@ -37,6 +37,7 @@ export default function Header({ locale, nav }: { locale: Locale; nav: Dictionar
   const links = [
     { href: localePath(locale), label: nav.home, exact: true },
     { href: localePath(locale, "/services"), label: nav.services },
+    { href: localePath(locale, "/work"), label: nav.work },
     { href: localePath(locale, "/about"), label: nav.about },
     { href: localePath(locale, "/contact"), label: nav.contact },
   ];

@@ -4,7 +4,7 @@ import { services } from "@/lib/services";
 import { locales } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/services", "/about", "/contact", ...services.map((s) => `/services/${s.slug}`)];
+  const paths = ["", "/services", "/work", "/about", "/contact", ...services.map((s) => `/services/${s.slug}`)];
   const now = new Date();
 
   return paths.flatMap((path) =>
