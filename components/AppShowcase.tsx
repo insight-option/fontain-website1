@@ -8,7 +8,7 @@ import type { Dictionary } from "@/lib/i18n";
 export default function AppShowcase({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const a = dict.appShowcase;
   return (
-    <section id="app" className="relative py-20 lg:py-28">
+    <section id="app" className="relative scroll-mt-24 pt-4 pb-4 lg:pt-6 lg:pb-6">
       <div className="container-x">
         <Reveal from="scale">
           <AppVideos

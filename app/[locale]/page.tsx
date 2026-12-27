@@ -35,10 +35,13 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      {/* Small hero, then the app explainer video right under it, then the invitation to start and the questions */}
       <Hero locale={locale} dict={dict} />
-      <Marquee items={dict.marquee.items} />
       <AppShowcase locale={locale} dict={dict} />
+      <CTA locale={locale} dict={dict} />
+      <FAQ dict={dict} />
 
+      <Marquee items={dict.marquee.items} />
       <section id="services" className="relative py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow={dict.services.eyebrow} title={dict.services.title} subtitle={dict.services.subtitle} />
@@ -57,8 +60,6 @@ export default async function HomePage({ params }: Props) {
       <WhyUs dict={dict} locale={locale} />
       <Stats dict={dict} />
       <Process dict={dict} />
-      <FAQ dict={dict} />
-      <CTA locale={locale} dict={dict} />
     </>
   );
 }
