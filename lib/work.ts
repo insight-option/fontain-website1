@@ -22,7 +22,7 @@ export type WorkVideo = {
   wide?: boolean;
 };
 
-/** Ads made for clients. The first `featuredAds` show before "Show all videos". */
+/** Ads and reels made for clients, and our own. All of them show on the work page. */
 export const adVideos: WorkVideo[] = [
   { id: "angora", title: { ar: "أنقوره", en: "Angora" }, kind: { ar: "إعلان خدمة تنظيف", en: "Cleaning service ad" }, seconds: 23 },
   { id: "oneq", title: { ar: "ون كيو", en: "OneQ" }, kind: { ar: "قصة قصيرة لتطبيق", en: "Short story for an app" }, seconds: 30 },
@@ -38,9 +38,36 @@ export const adVideos: WorkVideo[] = [
   { id: "african-office", title: { ar: "المركز الأفريقي", en: "African Center" }, kind: { ar: "جولة في المكتب", en: "Office tour" }, seconds: 26 },
   { id: "rafidan-mirrors", title: { ar: "الرافدين", en: "Al-Rafidan" }, kind: { ar: "ريل أنواع المرايا", en: "Mirror types reel" }, seconds: 21 },
   { id: "salon-scrub", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "إعلان مساج السكراب", en: "Scrub massage ad" }, seconds: 15 },
+  { id: "oneq-soon", title: { ar: "ون كيو", en: "OneQ" }, kind: { ar: "إعلان تشويقي", en: "Teaser" }, seconds: 15 },
+  { id: "rafidan-glass", title: { ar: "الرافدين", en: "Al-Rafidan" }, kind: { ar: "إعلان زجاج ومرايا", en: "Glass and mirrors ad" }, seconds: 35 },
+  { id: "kamara-export", title: { ar: "كمارا للتجارة", en: "Kamara Trading" }, kind: { ar: "إعلان المواشي والمحاصيل", en: "Livestock and crops ad" }, seconds: 35 },
+  { id: "african-ad", title: { ar: "المركز الأفريقي", en: "African Center" }, kind: { ar: "إعلان الخدمات", en: "Services ad" }, seconds: 36 },
+  { id: "urooj-site", title: { ar: "كراج العروج", en: "Al Urooj Garage" }, kind: { ar: "موشن شرح الموقع", en: "Website walkthrough in motion" }, seconds: 30 },
+  { id: "salon-menu-2", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "مساج الأحجار الساخنة", en: "Hot stone massage" }, seconds: 22 },
+  { id: "radef-fix", title: { ar: "الرادف للتجارة والمقاولات", en: "Al Radef Trading & Contracting" }, kind: { ar: "إعلان الصيانة", en: "Maintenance ad" }, seconds: 30 },
+  { id: "ammon-first", title: { ar: "عمّون قطر", en: "Ammon Qatar" }, kind: { ar: "إعلان قصير", en: "Short ad" }, seconds: 35 },
+  { id: "tadawul", title: { ar: "دورة تداول", en: "Trading course" }, kind: { ar: "موشن إعلاني", en: "Motion ad" }, seconds: 20 },
+  { id: "rafidan-owner", title: { ar: "الرافدين", en: "Al-Rafidan" }, kind: { ar: "إعلان بصوت صاحب الشركة", en: "Ad in the owner's voice" }, seconds: 31 },
+  { id: "salon-menu-6", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "سكرب وزيوت", en: "Scrub and oils" }, seconds: 22 },
+  { id: "app-whatsapp-motion", title: { ar: "Any Business", en: "Any Business" }, kind: { ar: "موشن واتساب للأعمال", en: "WhatsApp Business motion" }, seconds: 24 },
+  { id: "urooj-brakes", title: { ar: "كراج العروج", en: "Al Urooj Garage" }, kind: { ar: "شرح الفرامل بالرسم", en: "How brakes work, drawn" }, seconds: 27 },
+  { id: "salon-sport", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "إعلان المساج الرياضي", en: "Sports massage ad" }, seconds: 21 },
+  { id: "angora-talk", title: { ar: "أنقوره", en: "Angora" }, kind: { ar: "ريل قصير", en: "Short reel" }, seconds: 11 },
+  { id: "rafidan-voiceover", title: { ar: "الرافدين", en: "Al-Rafidan" }, kind: { ar: "إعلان بتعليق صوتي", en: "Voice-over ad" }, seconds: 33 },
+  { id: "salon-menu-1", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "مساج Best", en: "Best massage" }, seconds: 22 },
+  { id: "salon-menu-3", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "مساج الكاسات الهوائية", en: "Cupping massage" }, seconds: 22 },
+  { id: "salon-menu-4", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "الكاسات والأحجار", en: "Cupping and hot stones" }, seconds: 22 },
+  { id: "rafidan-works", title: { ar: "الرافدين", en: "Al-Rafidan" }, kind: { ar: "مونتاج الأعمال", en: "Projects montage" }, seconds: 33 },
+  { id: "salon-menu-5", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "مساج القدمين", en: "Foot massage" }, seconds: 22 },
+  { id: "salon-menu-7", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "المساج اللمفاوي", en: "Lymphatic massage" }, seconds: 23 },
+  { id: "salon-menu-8", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "مساج الأخشاب", en: "Wood therapy massage" }, seconds: 22 },
 ];
 
-export const featuredAds = 8;
+/** Posters on the wall behind the work page title: a fixed pick, so adding a video does not reshuffle it. No cars. */
+export const wallPosters = [
+  "angora", "oneq", "rafidan", "kamara", "mama", "african", "salon", "valory", "radef",
+  "ammon", "african-office", "rafidan-mirrors", "salon-scrub", "oneq-soon", "rafidan-glass", "app-whatsapp", "app-directory",
+];
 
 /** The app explainer shown large on the home page: one cut per language. */
 export const appFeature: Record<Locale, WorkVideo> = {
