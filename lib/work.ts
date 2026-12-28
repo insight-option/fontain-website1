@@ -25,7 +25,6 @@ export type WorkVideo = {
 /** Ads made for clients. The first `featuredAds` show before "Show all videos". */
 export const adVideos: WorkVideo[] = [
   { id: "angora", title: { ar: "أنقوره", en: "Angora" }, kind: { ar: "إعلان خدمة تنظيف", en: "Cleaning service ad" }, seconds: 23 },
-  { id: "rodeo", title: { ar: "روديو درايف", en: "Rodeo Drive" }, kind: { ar: "إعلان حماية سيارات", en: "Car protection ad" }, seconds: 25 },
   { id: "oneq", title: { ar: "ون كيو", en: "OneQ" }, kind: { ar: "قصة قصيرة لتطبيق", en: "Short story for an app" }, seconds: 30 },
   { id: "rafidan", title: { ar: "الرافدين", en: "Al-Rafidan" }, kind: { ar: "إعلان أبواب", en: "Doors ad" }, seconds: 29 },
   { id: "kamara", title: { ar: "كمارا للتجارة", en: "Kamara Trading" }, kind: { ar: "إعلان تصدير", en: "Export ad" }, seconds: 25 },
@@ -37,7 +36,6 @@ export const adVideos: WorkVideo[] = [
   { id: "radef", title: { ar: "الرادف للتجارة والمقاولات", en: "Al Radef Trading & Contracting" }, kind: { ar: "فيديو تعريفي", en: "Company intro" }, seconds: 31 },
   { id: "ammon", title: { ar: "عمّون قطر", en: "Ammon Qatar" }, kind: { ar: "إعلان تحصيل ديون", en: "Debt collection ad" }, seconds: 64 },
   { id: "african-office", title: { ar: "المركز الأفريقي", en: "African Center" }, kind: { ar: "جولة في المكتب", en: "Office tour" }, seconds: 26 },
-  { id: "rodeo-cut", title: { ar: "روديو درايف", en: "Rodeo Drive" }, kind: { ar: "إعلان أفلام حماية", en: "Protection film ad" }, seconds: 25 },
   { id: "rafidan-mirrors", title: { ar: "الرافدين", en: "Al-Rafidan" }, kind: { ar: "ريل أنواع المرايا", en: "Mirror types reel" }, seconds: 21 },
   { id: "salon-scrub", title: { ar: "بست صالون", en: "Best Salon & Spa" }, kind: { ar: "إعلان مساج السكراب", en: "Scrub massage ad" }, seconds: 15 },
 ];
