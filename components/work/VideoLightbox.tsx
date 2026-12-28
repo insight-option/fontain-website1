@@ -22,14 +22,14 @@ const EASE_IN = "cubic-bezier(0.3, 0, 1, 1)";
 
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 
-const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Keeps the page still behind the player and returns the undo. Where the scrollbar takes up width
  * (desktop with a mouse) hiding it would shift the whole page sideways, so there the bar stays
  * and the dialog swallows the wheel and the scroll keys instead.
  */
-function lockScroll(): () => void {
+export function lockScroll(): () => void {
   const root = document.documentElement;
   if (window.innerWidth > root.clientWidth) return () => {};
   root.style.overflow = "hidden";
@@ -39,7 +39,7 @@ function lockScroll(): () => void {
 }
 
 /** Transform that lays `stage` over `origin`, or null when the origin is missing or off screen. */
-function overOrigin(stage: HTMLElement, origin: HTMLElement | null): { transform: string; scale: number } | null {
+export function overOrigin(stage: HTMLElement, origin: HTMLElement | null): { transform: string; scale: number } | null {
   if (!origin) return null;
   const a = origin.getBoundingClientRect();
   const b = stage.getBoundingClientRect();

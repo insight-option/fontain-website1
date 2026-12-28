@@ -5,13 +5,16 @@ import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
+import PageHero from "@/components/PageHero";
+import WorkWall from "@/components/heroes/WorkWall";
+import DesignGallery from "@/components/work/DesignGallery";
 import SectionTabs from "@/components/work/SectionTabs";
 import WorkVideos from "@/components/work/WorkVideos";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { isLocale, localePath, type Locale } from "@/lib/site";
-import { adVideos, apps, featuredAds, sites, toPlayerItem } from "@/lib/work";
+import { identities, sampleBoards, samplePosts, toGalleryPiece } from "@/lib/design";
+import { adVideos, appFeature, apps, posterSrc, sites, toPlayerItem, wallPosters } from "@/lib/work";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -37,11 +40,17 @@ export default async function WorkPage({ params }: Props) {
   const dict = getDictionary(locale);
   const w = dict.work;
 
+  // The hero's wall: a fixed pick of posters from our own videos, two to a column, closed by the app explainer in this language.
+  const posters = [...wallPosters, appFeature[locale].id].map(posterSrc);
+  const wall = Array.from({ length: 9 }, (_, c) => [posters[(c * 2) % posters.length], posters[(c * 2 + 1) % posters.length]]);
+
   const tabs = [
-    { id: "videos", label: w.videos },
-    { id: "websites", label: w.websites },
-    { id: "apps", label: w.apps },
+    { id: "videos", label: w.tabs.videos },
+    { id: "design", label: w.tabs.design },
+    { id: "websites", label: w.tabs.websites },
+    { id: "apps", label: w.tabs.apps },
   ];
+  const viewer = { view: w.viewDesign, ...w.viewer };
 
   // The invite card closes the websites grid. Whatever the number of sites, it fills what is left of its row,
   // and when it has the row to itself it turns into a strip.
@@ -55,18 +64,9 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-36 pb-12 lg:pt-44">
-        <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="blob" style={{ width: 460, height: 460, top: -200, insetInlineEnd: -140, background: "#c6f1ec" }} />
-          <div className="blob" style={{ width: 400, height: 400, top: -120, insetInlineStart: -160, background: "#c9e9ff", animationDelay: "-8s" }} />
-        </div>
-        <div className="container-x">
-          <SectionHeading as="h1" eyebrow={w.eyebrow} title={w.pageTitle} subtitle={w.pageSubtitle} />
-        </div>
-      </section>
+      <PageHero locale={locale} eyebrow={w.eyebrow} title={w.pageTitle} subtitle={w.pageSubtitle} center backdrop={<WorkWall columns={wall} />} />
 
-      <div className="pb-24">
+      <div className="relative z-[1] bg-bg pt-10 pb-24 lg:pt-12">
         <div className="container-x">
           <SectionTabs tabs={tabs} label={w.jump} />
 
@@ -74,9 +74,55 @@ export default async function WorkPage({ params }: Props) {
             <GroupHeading title={w.videos} />
             <WorkVideos
               items={adVideos.map((v) => toPlayerItem(v, locale))}
-              initial={featuredAds}
+              initial={adVideos.length}
               labels={{ play: w.play, showAll: w.showAll, ...w.player }}
             />
+          </section>
+
+          <section id="design" className="work-section mt-20">
+            <GroupHeading title={w.design} />
+
+            <Reveal className="work-subhead">
+              <h3>{w.identities}</h3>
+            </Reveal>
+            <DesignGallery
+              pieces={identities.map((p) => toGalleryPiece(p, locale))}
+              grid="grid gap-x-6 gap-y-9 lg:grid-cols-2"
+              sizes="(min-width: 1280px) 606px, (min-width: 1024px) 47vw, 94vw"
+              perRow={2}
+              labels={viewer}
+            />
+
+            <Reveal className="work-subhead mt-14">
+              <h3>{w.samples}</h3>
+              <p>{w.samplesNote}</p>
+            </Reveal>
+            <DesignGallery
+              pieces={samplePosts.map((p) => toGalleryPiece(p, locale))}
+              grid="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-6 lg:gap-x-5"
+              sizes="(min-width: 1280px) 190px, (min-width: 1024px) 15vw, (min-width: 640px) 31vw, 46vw"
+              perRow={6}
+              labels={viewer}
+            />
+            <div className="mt-9">
+              <DesignGallery
+                pieces={sampleBoards.map((p) => toGalleryPiece(p, locale))}
+                grid="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3"
+                sizes="(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 94vw"
+                perRow={3}
+                labels={viewer}
+              >
+                <Reveal delay={(sampleBoards.length % 3) * 70} className="h-full">
+                  <Link href={localePath(locale, "/contact")} className="work-invite">
+                    <span className="work-invite-copy">
+                      <b>{w.designInviteTitle}</b>
+                      <small>{w.designInviteText}</small>
+                    </span>
+                    <span className="btn-primary work-invite-cta">{dict.nav.getStarted}</span>
+                  </Link>
+                </Reveal>
+              </DesignGallery>
+            </div>
           </section>
 
           <section id="websites" className="work-section mt-20">

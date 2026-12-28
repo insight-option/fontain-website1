@@ -9,6 +9,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { localePath, type Locale } from "@/lib/site";
 import type { Dictionary } from "@/lib/i18n";
 
+const DARK_HERO = ["/", "/services", "/work", "/about", "/contact"];
 const LANG_ON_DARK = "border-white/20! bg-white/10! text-white! hover:border-white/40! hover:text-white!";
 
 export default function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"] }) {
@@ -48,8 +49,8 @@ export default function Header({ locale, nav }: { locale: Locale; nav: Dictionar
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   const solid = scrolled || open;
-  // The home page opens on a dark hero: until the header turns solid its text has to be light
-  const onDark = !solid && pathname === localePath(locale);
+  // These pages open on a dark hero: until the header turns solid its text has to be light
+  const onDark = !solid && DARK_HERO.some((path) => pathname === localePath(locale, path));
 
   return (
     <header

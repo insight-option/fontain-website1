@@ -1,9 +1,10 @@
 import type { Locale } from "@/lib/site";
+import { extraServices } from "@/lib/services-extra";
 
 type L = Record<Locale, string>;
 type LL = Record<Locale, string[]>;
 
-export type ServiceGroup = "marketing" | "creative" | "tech";
+export type ServiceGroup = "marketing" | "creative" | "events" | "tech";
 
 export type ServiceIconName =
   | "strategy"
@@ -15,7 +16,19 @@ export type ServiceIconName =
   | "email"
   | "web"
   | "mobile"
-  | "software";
+  | "software"
+  | "campaign"
+  | "influencer"
+  | "press"
+  | "motion"
+  | "camera"
+  | "film"
+  | "mic"
+  | "script"
+  | "booth"
+  | "vehicle"
+  | "staff"
+  | "activation";
 
 export interface Service {
   slug: string;
@@ -32,7 +45,8 @@ export interface Service {
   tools: string[];
 }
 
-export const services: Service[] = [
+/** The first ten services. The home page and the footer show these and link to the full list. */
+export const coreServices: Service[] = [
   {
     slug: "digital-marketing",
     group: "marketing",
@@ -308,7 +322,7 @@ export const services: Service[] = [
     features: {
       en: [
         "Logo and visual identity systems",
-        "Brand guidelines, Arabic & English typography",
+        "Brand kit and guidelines: logo files, colours, Arabic & English fonts",
         "Social media templates and campaign visuals",
         "Packaging, print, signage and stationery",
         "Pitch decks, brochures and company profiles",
@@ -316,7 +330,7 @@ export const services: Service[] = [
       ],
       ar: [
         "الشعارات وأنظمة الهوية البصرية",
-        "دليل الهوية والطباعة العربية والإنجليزية",
+        "حقيبة العلامة ودليلها: ملفات الشعار والألوان والخطوط العربية والإنجليزية",
         "قوالب السوشال ميديا وتصاميم الحملات",
         "التغليف والمطبوعات واللافتات والقرطاسية",
         "العروض التقديمية والكتيبات والملفات التعريفية",
@@ -465,6 +479,9 @@ export const services: Service[] = [
   },
 ];
 
+/** Every service: the first ten, then the ones added later. */
+export const services: Service[] = [...coreServices, ...extraServices];
+
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
 }
@@ -473,4 +490,21 @@ export function servicesByGroup(group: ServiceGroup): Service[] {
   return services.filter((s) => s.group === group);
 }
 
-export const serviceGroups: ServiceGroup[] = ["marketing", "creative", "tech"];
+export const serviceGroups: ServiceGroup[] = ["marketing", "creative", "events", "tech"];
+
+/** The ring in the services hero holds twelve at most, picked across the four groups. */
+const orbitSlugs = [
+  "digital-marketing",
+  "paid-advertising",
+  "social-media-management",
+  "campaign-strategy",
+  "ai-video-production",
+  "motion-graphics",
+  "design-branding",
+  "videography-editing",
+  "event-booth-branding",
+  "vehicle-branding",
+  "web-development",
+  "mobile-apps",
+];
+export const orbitServices: Service[] = orbitSlugs.map((slug) => services.find((s) => s.slug === slug)).filter((s): s is Service => Boolean(s));

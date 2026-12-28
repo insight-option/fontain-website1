@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { localePath, site, type Locale } from "@/lib/site";
-import { services } from "@/lib/services";
+import { coreServices } from "@/lib/services";
 import type { Dictionary } from "@/lib/i18n";
 
 function Instagram({ size = 18 }: { size?: number }) {
@@ -114,13 +114,18 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <div className="lg:col-span-3">
             <h3 className="text-sm font-bold text-ink">{dict.footer.services}</h3>
             <ul className="mt-4 grid gap-2.5 text-sm">
-              {services.map((s) => (
+              {coreServices.map((s) => (
                 <li key={s.slug}>
                   <Link href={localePath(locale, `/services/${s.slug}`)} className="text-muted transition-colors hover:text-brand">
                     {s.title[locale]}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={localePath(locale, "/services")} className="font-semibold text-brand transition-colors hover:text-brand-600">
+                  {dict.services.viewAll}
+                </Link>
+              </li>
             </ul>
           </div>
 

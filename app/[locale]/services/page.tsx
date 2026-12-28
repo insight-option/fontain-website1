@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import SectionHeading from "@/components/SectionHeading";
+import PageHero from "@/components/PageHero";
+import ServicesOrbit from "@/components/heroes/ServicesOrbit";
 import ServicesGrid from "@/components/ServicesGrid";
 import CTA from "@/components/CTA";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
-import { isLocale, type Locale } from "@/lib/site";
+import { orbitServices } from "@/lib/services";
+import { isLocale, localePath, type Locale } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -19,21 +21,15 @@ export default async function ServicesPage({ params }: Props) {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "en";
   const dict = getDictionary(locale);
+  const orbit = orbitServices.map((s) => ({ slug: s.slug, title: s.title[locale], icon: s.icon, href: localePath(locale, `/services/${s.slug}`) }));
 
   return (
     <>
-      <section className="relative overflow-hidden pt-36 pb-16 lg:pt-44">
-        <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="blob" style={{ width: 460, height: 460, top: -200, insetInlineEnd: -140, background: "#c6f1ec" }} />
-          <div className="blob" style={{ width: 400, height: 400, top: -120, insetInlineStart: -160, background: "#c9e9ff", animationDelay: "-8s" }} />
-        </div>
-        <div className="container-x">
-          <SectionHeading as="h1" eyebrow={dict.services.eyebrow} title={dict.services.pageTitle} subtitle={dict.services.pageSubtitle} />
-        </div>
-      </section>
+      <PageHero locale={locale} eyebrow={dict.services.eyebrow} title={dict.services.pageTitle} subtitle={dict.services.pageSubtitle} scene="orbits" focus=".orbit">
+        <ServicesOrbit items={orbit} more={dict.services.learnMore} label={dict.services.pageTitle} />
+      </PageHero>
 
-      <section className="pb-24">
+      <section className="relative z-[1] bg-bg pt-14 pb-24 lg:pt-20">
         <div className="container-x">
           <ServicesGrid locale={locale} dict={dict} variant="grouped" />
         </div>

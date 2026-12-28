@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import PageHero from "@/components/PageHero";
+import ContactChat from "@/components/heroes/ContactChat";
 import Reveal from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
 import FAQ from "@/components/FAQ";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
@@ -37,18 +38,20 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-36 pb-12 lg:pt-44">
-        <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="blob" style={{ width: 480, height: 480, top: -220, insetInlineEnd: -140, background: "#c9e9ff" }} />
-          <div className="blob" style={{ width: 400, height: 400, top: 40, insetInlineStart: -200, background: "#c6f1ec", animationDelay: "-7s" }} />
-        </div>
-        <div className="container-x">
-          <SectionHeading as="h1" eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} align="start" />
-        </div>
-      </section>
+      <PageHero locale={locale} eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} scene="pulse" focus=".chat-card">
+        <ContactChat
+          name={locale === "ar" ? site.nameAr : site.name}
+          via={c.info.whatsappText}
+          message={waMessage}
+          send={c.info.whatsappSend}
+          wa={waLink(waMessage)}
+          phone={{ href: `tel:${site.phone.replace(/\s/g, "")}`, label: c.info.phoneTitle }}
+          mail={{ href: `mailto:${site.email}`, label: c.info.emailTitle }}
+          place={{ href: site.mapsUrl, label: c.info.locationTitle }}
+        />
+      </PageHero>
 
-      <section className="pb-16 lg:pb-24">
+      <section className="relative z-[1] bg-bg pt-12 pb-16 lg:pt-16 lg:pb-24">
         <div className="container-x grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7" delay={80}>
             <Suspense fallback={<div className="card min-h-[520px] animate-pulse bg-surface" />}>

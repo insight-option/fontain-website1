@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ArrowRight, Compass, Eye, Gem, MapPin, Zap } from "lucide-react";
+import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import AboutScene from "@/components/heroes/AboutScene";
+import ValueWords from "@/components/heroes/ValueWords";
 import SectionHeading from "@/components/SectionHeading";
 import SpotlightGroup from "@/components/SpotlightGroup";
 import Stats from "@/components/Stats";
@@ -28,35 +30,24 @@ export default async function AboutPage({ params }: Props) {
   const locale: Locale = isLocale(raw) ? raw : "en";
   const dict = getDictionary(locale);
   const a = dict.about;
+  const brandAlt = locale === "ar" ? "فونتان — استوديو نمو يجمع التسويق والإبداع والبرمجيات" : "Fontain — a growth studio uniting marketing, creative and software";
 
   return (
     <>
-      <section className="relative overflow-hidden pt-36 pb-16 lg:pt-44 lg:pb-20">
-        <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="blob" style={{ width: 480, height: 480, top: -220, insetInlineStart: -140, background: "#c9e9ff" }} />
-          <div className="blob" style={{ width: 420, height: 420, top: 0, insetInlineEnd: -180, background: "#c6f1ec", animationDelay: "-9s" }} />
-        </div>
-        <div className="container-x">
-          <SectionHeading as="h1" eyebrow={a.eyebrow} title={a.title} subtitle={a.intro} align="start" className="max-w-4xl" />
-          <Reveal from="scale" delay={200} className="mt-14">
-            <div className="relative overflow-hidden rounded-[2.5rem] bg-navy shadow-lift">
-              <Image
-                src="/images/services-fountain.webp"
-                alt={locale === "ar" ? "فونتان — استوديو نمو يجمع التسويق والإبداع والبرمجيات" : "Fontain — a growth studio uniting marketing, creative and software"}
-                width={1600}
-                height={900}
-                sizes="(min-width: 1280px) 1216px, 100vw"
-                className="h-auto w-full"
-                priority
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        locale={locale}
+        eyebrow={a.eyebrow}
+        title={a.title}
+        subtitle={a.intro}
+        long
+        backdrop={<ValueWords words={a.values.map((v) => v.title)} />}
+        className="about-hero"
+      >
+        <AboutScene place={site.address[locale]} alt={brandAlt} />
+      </PageHero>
 
-      {/* Mission */}
-      <section className="py-12 lg:py-16">
+      {/* Mission. The brand picture that used to sit here now stands in the hero. */}
+      <section className="relative z-[1] bg-bg py-12 lg:py-16">
         <div className="container-x">
           <Reveal from="scale">
             <div className="relative overflow-hidden rounded-[2.5rem] px-6 py-14 text-white sm:px-12 lg:px-16 lg:py-20" style={{ background: "linear-gradient(120deg, #0B1D33 0%, #15375C 55%, #0A8F85 100%)" }}>
