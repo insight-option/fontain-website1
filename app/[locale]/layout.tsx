@@ -75,6 +75,7 @@ export default async function RootLayout({ children, params }: { children: React
         >
           {dict.common.skipToContent}
         </a>
+        <div className="scroll-progress" aria-hidden="true" />
         <Header locale={locale} nav={dict.nav} />
         <main id="main" className="flex-1">
           {children}

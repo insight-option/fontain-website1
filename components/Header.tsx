@@ -9,6 +9,8 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { localePath, type Locale } from "@/lib/site";
 import type { Dictionary } from "@/lib/i18n";
 
+const LANG_ON_DARK = "border-white/20! bg-white/10! text-white! hover:border-white/40! hover:text-white!";
+
 export default function Header({ locale, nav }: { locale: Locale; nav: Dictionary["nav"] }) {
   const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
@@ -46,6 +48,8 @@ export default function Header({ locale, nav }: { locale: Locale; nav: Dictionar
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   const solid = scrolled || open;
+  // The home page opens on a dark hero: until the header turns solid its text has to be light
+  const onDark = !solid && pathname === localePath(locale);
 
   return (
     <header
@@ -55,34 +59,36 @@ export default function Header({ locale, nav }: { locale: Locale; nav: Dictionar
     >
       <div className={`container-x flex items-center justify-between transition-[height] duration-500 ${solid ? "h-16" : "h-[76px]"}`}>
         <Link href={localePath(locale)} aria-label={locale === "ar" ? "فونتان — الرئيسية" : "Fontain — Home"} className="shrink-0">
-          <Logo locale={locale} />
+          <Logo locale={locale} inverse={onDark} />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}>
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="nav-link" aria-current={isActive(l.href, l.exact) ? "page" : undefined}>
+            <Link key={l.href} href={l.href} className={onDark ? "nav-link on-dark" : "nav-link"} aria-current={isActive(l.href, l.exact) ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSwitcher locale={locale} label={nav.switchLang} ariaLabel={nav.switchLangAria} />
-          <Link href={localePath(locale, "/contact")} className="btn-primary py-2.5!">
+          <LanguageSwitcher locale={locale} label={nav.switchLang} ariaLabel={nav.switchLangAria} className={onDark ? LANG_ON_DARK : ""} />
+          <Link href={localePath(locale, "/contact")} className={`${onDark ? "btn-aqua" : "btn-primary"} py-2.5!`}>
             {nav.getStarted}
             <ArrowUpRight size={16} className="rtl:-scale-x-100" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <LanguageSwitcher locale={locale} label={nav.switchLang} ariaLabel={nav.switchLangAria} />
+          <LanguageSwitcher locale={locale} label={nav.switchLang} ariaLabel={nav.switchLangAria} className={onDark ? LANG_ON_DARK : ""} />
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.close : nav.menu}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-brand/40 hover:text-brand"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+              onDark ? "border-white/20 bg-white/10 text-white hover:border-white/40" : "border-line bg-white text-ink hover:border-brand/40 hover:text-brand"
+            }`}
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>

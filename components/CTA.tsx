@@ -19,7 +19,7 @@ export default function CTA({ locale, dict }: { locale: Locale; dict: Dictionary
               alt=""
               fill
               sizes="(min-width: 1280px) 1216px, 100vw"
-              className="object-cover object-[22%_50%] lg:object-center"
+              className="parallax-img object-cover object-[22%_50%] lg:object-center"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/10" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent" />

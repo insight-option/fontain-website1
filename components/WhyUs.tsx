@@ -25,7 +25,7 @@ export default function WhyUs({ dict, locale }: { dict: Dictionary; locale: Loca
                   width={1600}
                   height={900}
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="h-auto w-full"
+                  className="parallax-img h-auto w-full"
                 />
               </div>
             </Reveal>
